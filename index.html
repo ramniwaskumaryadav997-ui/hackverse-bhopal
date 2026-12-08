@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <meta name="description" content="Your AI-powered campus companion for studying, campus support, notes and career planning.">
+  <title>CampusSathi AI — Your campus, made simpler</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="CampusSathi home">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 11.5 16 6l11 5.5L16 17 5 11.5Z"/><path d="M9 14v7c4.3 3.2 9.7 3.2 14 0v-7M27 12v8"/></svg></span>
+        <span><strong>campus<span>sathi</span></strong><small>YOUR CAMPUS COMPANION</small></span>
+      </a>
+      <div class="nav-caption">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="11" width="7" height="10" rx="2"/><rect x="3" y="14" width="8" height="7" rx="2"/></svg><span>Overview</span></button>
+        <button class="nav-item" data-page="study"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5v-12Z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h7"/></svg><span>Study assistant</span><span class="nav-dot"></span></button>
+        <button class="nav-item" data-page="complaints"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="M12 8v4m0 4h.01"/></svg><span>Campus complaints</span></button>
+        <button class="nav-item" data-page="notes"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8m-8 4h8"/></svg><span>Smart notes</span></button>
+        <button class="nav-item" data-page="career"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2m4.5-8.5L21 3m-6 2 1-3"/></svg><span>Career guide</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="campus-card"><div class="campus-card-icon">✦</div><strong>Your next big idea<br>starts here.</strong><p>Small steps today. Big things tomorrow.</p><span>MADE FOR HACKVERSE 2026</span></div>
+        <button class="nav-item theme-button" id="theme-toggle"><svg viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg><span>Switch appearance</span></button>
+        <div class="profile"><div class="avatar">S</div><div><strong>Student</strong><small>Campus member</small></div><span class="profile-menu">···</span></div>
+      </div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" id="menu-toggle" aria-label="Open navigation"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <div class="breadcrumb"><span>Workspace</span><span class="crumb-sep">/</span><strong id="page-title">Overview</strong></div>
+        <div class="topbar-actions"><span class="today-label" id="today-label"></span><span class="top-avatar">S</span></div>
+      </header>
+      <div class="content">
+        <section class="page active" id="page-dashboard">
+          <div class="welcome-row">
+            <div><div class="eyebrow"><span class="sparkle">✳</span> YOUR CAMPUS, MADE SIMPLER</div><h1>A little help goes<br><span>a long way.</span></h1><p class="welcome-copy">Your study buddy, campus helper, and next-step planner — all in one place.</p></div>
+            <div class="welcome-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-sun">✦</div><div class="art-book">✧</div><div class="art-note">✳</div><div class="art-spark">✦</div><div class="art-label">YOU'VE GOT THIS!</div></div>
+          </div>
+          <div class="section-heading"><div><h2>Your campus at a glance</h2><p>A little progress, all in one place.</p></div><button class="text-button" data-go="complaints">View complaints <span>→</span></button></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon mint">◌</span><span class="stat-trend">YOUR CAMPUS</span></div><div class="stat-value" id="stat-total">0</div><div class="stat-label">Total complaints</div><div class="stat-foot"><span class="tiny-dot mint-dot"></span> All reports submitted</div></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon peach">◷</span><span class="stat-trend">NEEDS ATTENTION</span></div><div class="stat-value" id="stat-pending">0</div><div class="stat-label">Pending complaints</div><div class="stat-foot"><span class="tiny-dot peach-dot"></span> Waiting to be resolved</div></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon blue">✓</span><span class="stat-trend">NICE WORK!</span></div><div class="stat-value" id="stat-resolved">0</div><div class="stat-label">Resolved complaints</div><div class="stat-foot"><span class="tiny-dot blue-dot"></span> Marked as fixed</div></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon lilac">✳</span><span class="stat-trend">YOUR AI BUDDY</span></div><div class="stat-value" id="stat-activity">0</div><div class="stat-label">AI activities</div><div class="stat-foot"><span class="tiny-dot lilac-dot"></span> Helpful moments so far</div></article>
+          </div>
+          <div class="section-heading tools-heading"><div><h2>What can we help with?</h2><p>Pick up where you need a hand.</p></div><span class="section-note">MADE FOR STUDENT LIFE</span></div>
+          <div class="tools-grid">
+            <button class="tool-card study-card" data-go="study"><span class="tool-icon">✳</span><span class="tool-tag">YOUR STUDY BUDDY</span><strong>Ask anything.<br>Understand everything.</strong><span class="tool-desc">A patient AI companion for the questions you’re figuring out.</span><span class="tool-link">Chat with your study buddy <b>↗</b></span><span class="tool-deco">✧</span></button>
+            <button class="tool-card complaint-card" data-go="complaints"><span class="tool-icon">⌁</span><span class="tool-tag">MAKE CAMPUS BETTER</span><strong>See something?<br>Say something.</strong><span class="tool-desc">Report a campus issue and help your community thrive.</span><span class="tool-link">Raise a complaint <b>↗</b></span><span class="tool-deco">✳</span></button>
+            <button class="tool-card notes-card" data-go="notes"><span class="tool-icon">▤</span><span class="tool-tag">STUDY A LITTLE SMARTER</span><strong>Less cramming.<br>More understanding.</strong><span class="tool-desc">Turn any topic into friendly notes and exam questions.</span><span class="tool-link">Make some smart notes <b>↗</b></span><span class="tool-deco">✦</span></button>
+            <button class="tool-card career-card" data-go="career"><span class="tool-icon">⌖</span><span class="tool-tag">YOUR NEXT CHAPTER</span><strong>Big dreams.<br>Small first steps.</strong><span class="tool-desc">Find career paths that feel like you, and how to get there.</span><span class="tool-link">Explore your future <b>↗</b></span><span class="tool-deco">✺</span></button>
+          </div>
+          <div class="bottom-grid"><section class="panel activity-panel"><div class="panel-heading"><div><h2>Recent activity</h2><p>Your latest CampusSathi moments</p></div><span class="live-pill"><i></i> UP TO DATE</span></div><div id="activity-list" class="activity-list"></div></section><section class="quote-panel"><span class="quote-mark">“</span><blockquote>You don’t have to see the whole staircase, just take the first step.</blockquote><span class="quote-byline">A LITTLE REMINDER FOR TODAY</span><span class="quote-flower">✳</span></section></div>
+          <footer class="footer">Made with <span>♥</span> for students, by students <i>·</i> HackVerse 2026</footer>
+        </section>
+
+        <section class="page" id="page-study">
+          <div class="page-intro"><div class="eyebrow"><span class="sparkle">✳</span> YOUR 24/7 STUDY BUDDY</div><h1>Curiosity looks<br><span>good on you.</span></h1><p>Ask a question, untangle a tricky topic, or just think out loud. We’re here.</p></div>
+          <div class="chat-layout panel">
+            <div class="chat-top"><div class="bot-avatar">✳</div><div><strong>Your study buddy</strong><span><i class="online-dot"></i> Ready when you are</span></div><label class="language-select">REPLY IN <select id="chat-language" aria-label="Chat reply language"><option>English</option><option>Hindi</option></select></label></div>
+            <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+            <div class="chat-suggestions" id="chat-suggestions"><span>TRY ASKING</span><button>Explain photosynthesis simply</button><button>How do I stay focused while studying?</button><button>What is Newton's second law?</button></div>
+            <form id="chat-form" class="chat-form"><textarea id="chat-input" rows="1" maxlength="2000" placeholder="Ask a question, big or small..." aria-label="Your question" required></textarea><button type="submit" class="send-button" aria-label="Send message"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/></svg></button></form>
+            <div class="form-hint">CampusSathi can make mistakes. Double-check important information.</div>
+          </div>
+        </section>
+
+        <section class="page" id="page-complaints">
+          <div class="page-intro"><div class="eyebrow"><span class="sparkle">✳</span> MAKE CAMPUS A LITTLE BETTER</div><h1>A better campus<br><span>starts with us.</span></h1><p>Tell us what’s not working. AI will help route it to the right place.</p></div>
+          <div class="complaints-layout">
+            <form id="complaint-form" class="panel complaint-form">
+              <div class="panel-heading"><div><h2>Raise a complaint</h2><p>Every little fix makes a difference.</p></div><span class="form-step">01 <i>/ 01</i></span></div>
+              <label class="field-label" for="complaint-title">GIVE IT A SHORT TITLE</label><input id="complaint-title" maxlength="100" required placeholder="e.g. Water cooler on 2nd floor isn't working">
+              <label class="field-label" for="complaint-category">WHAT'S IT ABOUT?</label><select id="complaint-category"><option value="Auto-detect">Let AI figure it out</option><option>Electricity</option><option>Water</option><option>Internet</option><option>Cleanliness</option><option>Infrastructure</option></select>
+              <label class="field-label" for="complaint-description">A FEW MORE DETAILS</label><textarea id="complaint-description" rows="5" maxlength="1200" required placeholder="Where is it happening? When did you first notice?"></textarea>
+              <button type="submit" class="primary-button" id="complaint-submit">Help me report this <span>→</span></button><div class="form-hint">AI reviews your report to suggest a category and next step.</div>
+            </form>
+            <div class="complaint-side"><section class="panel how-panel"><span class="side-illustration">⌁</span><span class="tool-tag">THREE LITTLE STEPS</span><h2>It’s easier than<br>you think.</h2><div class="how-step"><span>1</span><div><strong>Tell us what’s up</strong><p>A few details help us understand.</p></div></div><div class="how-step"><span>2</span><div><strong>AI finds the right team</strong><p>We suggest a category and priority.</p></div></div><div class="how-step"><span>3</span><div><strong>Campus gets a little better</strong><p>Track progress right here.</p></div></div></section><section class="privacy-note"><span>✦</span><p>Your reports stay in this browser, so you’re in control of your campus data.</p></section></div>
+          </div>
+          <section class="panel submitted-panel"><div class="panel-heading"><div><h2>Your campus reports</h2><p>See what you’ve raised and mark things fixed.</p></div><span class="count-pill" id="complaint-count">0 reports</span></div><div id="complaint-list" class="complaint-list"></div></section>
+        </section>
+
+        <section class="page" id="page-notes">
+          <div class="page-intro"><div class="eyebrow"><span class="sparkle">✳</span> STUDY A LITTLE SMARTER</div><h1>Make a tricky topic<br><span>make sense.</span></h1><p>Good notes shouldn’t take all night. Start with a topic and we’ll take it from there.</p></div>
+          <div class="notes-layout"><form id="notes-form" class="panel notes-form"><div class="form-ornament">▤</div><span class="tool-tag">A FRESH PAGE</span><h2>What are we learning today?</h2><p>Get clear notes and exam questions, tailored to your level.</p><label class="field-label" for="notes-subject">SUBJECT</label><input id="notes-subject" maxlength="120" required placeholder="e.g. Biology, Computer Science"><label class="field-label" for="notes-topic">TOPIC</label><input id="notes-topic" maxlength="180" required placeholder="e.g. The water cycle, data structures"><label class="field-label" for="notes-level">YOUR STUDY LEVEL</label><select id="notes-level"><option>College</option><option>High school</option><option>Beginner</option><option>Advanced</option></select><button class="primary-button" type="submit" id="notes-submit">Make my study notes <span>→</span></button><div class="form-hint">Simple English · Structured notes · Exam-ready questions</div></form><section id="notes-result" class="panel result-panel empty-result"><div class="empty-illustration">✧</div><h2>Your next “aha!” moment<br>starts with a topic.</h2><p>Your study notes and practice questions will appear here.</p><div class="empty-lines"><i></i><i></i><i></i></div></section></div>
+        </section>
+
+        <section class="page" id="page-career">
+          <div class="page-intro"><div class="eyebrow"><span class="sparkle">✳</span> YOUR NEXT CHAPTER</div><h1>A future that feels<br><span>like you.</span></h1><p>You don’t need it all figured out. Let’s find a good place to start.</p></div>
+          <div class="career-layout"><form id="career-form" class="panel career-form"><span class="tool-tag">LET’S START WITH YOU</span><h2>What makes you, you?</h2><p>Share a little about what you enjoy. There are no wrong answers.</p><label class="field-label" for="career-interests">THINGS I’M CURIOUS ABOUT</label><textarea id="career-interests" rows="3" maxlength="600" required placeholder="e.g. building things, helping people, solving puzzles..."></textarea><label class="field-label" for="career-skills">THINGS I’M GOOD AT (OR WANT TO BE)</label><textarea id="career-skills" rows="3" maxlength="600" required placeholder="e.g. writing, maths, listening, design, teamwork..."></textarea><label class="field-label" for="career-goals">SOMETHING I’D LOVE TO DO</label><input id="career-goals" maxlength="600" placeholder="Optional — what would a great day at work look like?"><button class="primary-button" type="submit" id="career-submit">Find my next steps <span>→</span></button><div class="form-hint">Your answers are only used to create your guidance.</div></form><section id="career-result" class="panel result-panel career-empty"><div class="empty-illustration">⌖</div><h2>Your story is still being written.</h2><p>Tell us a little about yourself, and let’s explore what could be next.</p><div class="career-path-preview"><span>✳</span><span>✧</span><span>⌖</span></div></section></div>
+        </section>
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
